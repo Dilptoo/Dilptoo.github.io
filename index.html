@@ -1,23 +1,40 @@
 <!DOCTYPE html>
 <html lang="nl">
+<head>
+  <meta name="description" content="Matthias Lemmens Portfolio" />
+  <meta charset="utf-8">
+  <title>Matthias Lemmens</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Matthias Lemmens">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap');
-
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
     :root {
       --serif: 'DM Serif Display', serif;
       --sans: 'DM Sans', sans-serif;
-      --ink: var(--color-text-primary);
-      --muted: var(--color-text-secondary);
-      --faint: var(--color-text-tertiary);
-      --surface: var(--color-background-secondary);
-      --line: var(--color-border-tertiary);
+
+      /* Colors */
+      --ink: #1a1a1a;
+      --muted: #6b7280;
+      --faint: #9ca3af;
+      --surface: #f9fafb;
+      --line: #e5e7eb;
+      --bg: #ffffff;
       --accent: #3B6D11;
       --accent-light: #EAF3DE;
+
+      --radius-lg: 14px;
+      --radius-md: 8px;
     }
 
-    body, html { font-family: var(--sans); }
+    body, html {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--ink);
+    }
 
     .portfolio { min-height: 100vh; }
 
@@ -26,7 +43,7 @@
       display: flex; align-items: center; justify-content: space-between;
       padding: 1rem 2.5rem;
       border-bottom: 0.5px solid var(--line);
-      background: var(--color-background-primary);
+      background: var(--bg);
     }
 
     .nav-logo {
@@ -50,15 +67,19 @@
       border-bottom: 1.5px solid transparent;
       transition: color 0.2s, border-color 0.2s;
     }
-
     .nav-links button:hover { color: var(--ink); }
     .nav-links button.active { color: var(--ink); border-bottom-color: var(--ink); }
 
+    /* PAGES */
     .page { display: none; animation: fadeIn 0.3s ease; }
     .page.active { display: block; }
 
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
 
+    /* HOME */
     .home-hero {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -79,7 +100,6 @@
       letter-spacing: -0.02em;
       margin-bottom: 1.25rem;
     }
-
     .hero-text h1 em { font-style: italic; color: var(--accent); }
 
     .hero-text p {
@@ -103,13 +123,11 @@
     }
     .hero-cta:hover { opacity: 0.8; }
 
-    .hero-visual {
-      display: flex; flex-direction: column; gap: 12px;
-    }
+    .hero-visual { display: flex; flex-direction: column; gap: 12px; }
 
     .hero-card {
       background: var(--surface);
-      border-radius: var(--border-radius-lg);
+      border-radius: var(--radius-lg);
       padding: 1.25rem 1.5rem;
       border: 0.5px solid var(--line);
     }
@@ -139,11 +157,12 @@
       font-size: 12px;
       padding: 3px 10px;
       border-radius: 100px;
-      background: var(--color-background-primary);
+      background: var(--bg);
       border: 0.5px solid var(--line);
       color: var(--muted);
     }
 
+    /* SHARED PAGE LAYOUT */
     .page-content {
       max-width: 820px;
       margin: 0 auto;
@@ -169,6 +188,7 @@
       margin-bottom: 2.5rem;
     }
 
+    /* ABOUT */
     .about-grid {
       display: grid;
       grid-template-columns: 1fr 1.4fr;
@@ -179,7 +199,7 @@
     .avatar-block {
       background: var(--surface);
       border: 0.5px solid var(--line);
-      border-radius: var(--border-radius-lg);
+      border-radius: var(--radius-lg);
       padding: 2rem;
       text-align: center;
     }
@@ -195,12 +215,7 @@
       margin: 0 auto 1rem;
     }
 
-    .avatar-name {
-      font-weight: 500;
-      font-size: 16px;
-      color: var(--ink);
-      margin-bottom: 4px;
-    }
+    .avatar-name { font-weight: 500; font-size: 16px; color: var(--ink); margin-bottom: 4px; }
     .avatar-role { font-size: 13px; color: var(--muted); margin-bottom: 1.25rem; }
 
     .avatar-details { text-align: left; }
@@ -241,6 +256,7 @@
     .tl-text { color: var(--muted); }
     .tl-text strong { color: var(--ink); font-weight: 500; }
 
+    /* PROJECTS */
     .projects-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
@@ -250,17 +266,16 @@
 
     .project-card {
       border: 0.5px solid var(--line);
-      border-radius: var(--border-radius-lg);
+      border-radius: var(--radius-lg);
       padding: 1.75rem;
-      background: var(--color-background-primary);
-      cursor: pointer;
+      background: var(--bg);
       transition: border-color 0.2s;
     }
-    .project-card:hover { border-color: var(--color-border-primary); }
+    .project-card:hover { border-color: #9ca3af; }
 
     .project-icon {
       width: 42px; height: 42px;
-      border-radius: var(--border-radius-md);
+      border-radius: var(--radius-md);
       background: var(--accent-light);
       display: flex; align-items: center; justify-content: center;
       font-size: 20px;
@@ -377,23 +392,18 @@
       border: 0.5px solid var(--line);
       color: var(--muted);
     }
-  </style>
 
-  <head>
-    <meta name="description" content="Matthias Lemmens Portfolio" />
-    <meta charset="utf-8">
-    <title>Matthias Lemmens</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="author" content="Matthias Lemmens">
-    <script>
-    function showPage(id, btn) {
-      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-      document.querySelectorAll('.nav-links button').forEach(b => b.classList.remove('active'));
-      document.getElementById('page-' + id).classList.add('active');
-      if (btn) btn.classList.add('active');
+    @media (max-width: 700px) {
+      .home-hero { grid-template-columns: 1fr; padding-top: 2.5rem; }
+      .about-grid { grid-template-columns: 1fr; }
+      .skills-layout { grid-template-columns: 1fr; }
+      nav { padding: 1rem 1.25rem; }
+      .nav-logo { font-size: 15px; }
+      .nav-links { gap: 1rem; }
     }
-    </script>
-  </head>
+  </style>
+</head>
+<body>
   <div class="portfolio">
     <nav>
       <span class="nav-logo">Matthias (P. L.) Lemmens</span>
@@ -405,14 +415,14 @@
       </div>
     </nav>
 
-    <!-- Index -->
+    <!-- Home -->
     <div class="page active" id="page-home">
       <div class="home-hero">
         <div class="hero-text">
-          <h1>Coderclass- <br> Leerling & <em>developer</em></h1>
+          <h1>Coderclass-<br>Leerling &amp; <em>developer</em></h1>
           <p>
-            Ik bouw doordachte en praktische software. <br> 
-            Van machine learning tot webapplicaties. <br>
+            Ik bouw doordachte en praktische software.<br>
+            Van machine learning tot webapplicaties.<br>
             Met een passie voor problemen oplossen met code.
           </p>
           <button class="hero-cta" onclick="showPage('projects', document.querySelectorAll('.nav-links button')[2])">
@@ -427,7 +437,7 @@
           </div>
           <div class="hero-card">
             <div class="hero-card-label">Focus</div>
-            <div class="hero-card-value">Programmeren & Cybersecurity</div>
+            <div class="hero-card-value">Programmeren &amp; Cybersecurity</div>
             <div class="hero-card-sub">Machine Learning, Encryptie, Fuzzing, Game Development</div>
             <div class="hero-tags">
               <span class="tag">Python</span>
@@ -439,7 +449,7 @@
           </div>
           <div class="hero-card">
             <div class="hero-card-label">Status</div>
-            <div class="hero-card-value" style="font-size: 16px; display: flex; align-items: center; gap: 8px; margin-top: 4px;">
+            <div class="hero-card-value" style="font-size:16px; display:flex; align-items:center; gap:8px; margin-top:4px;">
               Voltijds student
             </div>
           </div>
@@ -449,7 +459,7 @@
 
     <!-- Over Mij -->
     <div class="page" id="page-about">
-      <div class="page-content" style="max-width: 960px;">
+      <div class="page-content" style="max-width:960px;">
         <div class="page-eyebrow">Over mij</div>
         <h1 class="page-title">Hoi, ik ben Matthias.</h1>
         <div class="about-grid">
@@ -461,8 +471,8 @@
               <div class="avatar-details">
                 <div class="detail-row"><span>Locatie</span><span>Amsterdam</span></div>
                 <div class="detail-row"><span>Studie</span><span>VWO</span></div>
-                <div class="detail-row"><span>Jaar</span><span>6e jaar</span></div>
-                <div class="detail-row"><span>Email</span><span style="color: var(--accent);">26987@edu.msa.nl</span></div>
+                <div class="detail-row"><span>Jaar</span><span>6</span></div>
+                <div class="detail-row"><span>Email</span><span style="color:var(--accent);">26987@edu.msa.nl</span></div>
               </div>
             </div>
           </div>
@@ -473,9 +483,9 @@
             <p>
               Naast mijn studie werk ik graag aan eigen projecten, bestaand uit kleine tools tot volledige applicaties. Ik leer het meest door praktijkervaring op te doen, en zo leer ik ook te reproduceren.
             </p>
-            <h3>Opleiding & ervaring</h3>
+            <h3>Opleiding &amp; ervaring</h3>
             <ul class="timeline">
-              <li><span class="tl-year">2026</span><div class="tl-text"><strong>VWO diploma</strong> — Profiel: NG/NT Vakken: Biologie, Coderclass/informatica, Duits, Engels, Natuurkunde, Nederlands, Scheikunde, Wiskunde B.</div></li>
+              <li><span class="tl-year">2026</span><div class="tl-text"><strong>VWO diploma</strong> — Profiel: NG/NT. Vakken: Biologie, Coderclass/informatica, Duits, Engels, Natuurkunde, Nederlands, Scheikunde, Wiskunde B.</div></li>
               <li><span class="tl-year">2025</span><div class="tl-text"><strong>C# in Unity</strong> — Ervaring in C# opgedaan door een game te maken in Unity.</div></li>
               <li><span class="tl-year">2024</span><div class="tl-text"><strong>C/C++ cursus</strong> — Ervaring in C/C++ opgedaan bij de Vrije Universiteit.</div></li>
               <li><span class="tl-year">2020</span><div class="tl-text"><strong>Middelbare school</strong> — Eerste middelbare schooljaar havo/vwo niveau.</div></li>
@@ -487,7 +497,7 @@
 
     <!-- Projecten -->
     <div class="page" id="page-projects">
-      <div class="page-content" style="max-width: 1100px;">
+      <div class="page-content" style="max-width:1100px;">
         <div class="page-eyebrow">Projecten</div>
         <h1 class="page-title">Wat ik gemaakt heb.</h1>
         <div class="projects-grid">
@@ -503,7 +513,7 @@
           </div>
           <div class="project-card">
             <div class="project-icon">📊</div>
-            <div class="project-tag">Data & ML</div>
+            <div class="project-tag">Data &amp; ML</div>
             <div class="project-name">Spamclassificatie</div>
             <div class="project-desc">Lokale spamfiltering met behulp van AI. Gebaseerd op verschillende algoritmen.</div>
             <div class="project-techs">
@@ -526,7 +536,7 @@
             <div class="project-icon">🌐</div>
             <div class="project-tag">Website</div>
             <div class="project-name">Portfolio Website</div>
-            <div class="project-desc">Dit portfolio, ontworpen en in elkaar gezet als oefening in front-end development en mijn introductie aan de wereld voor mij.</div>
+            <div class="project-desc">Dit portfolio, ontworpen en in elkaar gezet als oefening in front-end development.</div>
             <div class="project-techs">
               <span class="tech-pill">HTML</span>
               <span class="tech-pill">CSS</span>
@@ -539,8 +549,8 @@
 
     <!-- Skills -->
     <div class="page" id="page-skills">
-      <div class="page-content" style="max-width: 960px;">
-        <div class="page-eyebrow">Skills & Tech stack</div>
+      <div class="page-content" style="max-width:960px;">
+        <div class="page-eyebrow">Skills &amp; Tech stack</div>
         <h1 class="page-title">Wat ik gebruik.</h1>
         <div class="skills-layout">
           <div class="skill-section">
@@ -548,55 +558,77 @@
             <div class="skill-item">
               <div class="skill-dot"></div>
               <span class="skill-name">Python</span>
-              <div class="skill-bar-track"><div class="skill-bar-fill" style="width: 90%"></div></div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" style="width:90%"></div></div>
               <span class="skill-level">Gevorderd</span>
             </div>
             <div class="skill-item">
               <div class="skill-dot"></div>
               <span class="skill-name">C/C++</span>
-              <div class="skill-bar-track"><div class="skill-bar-fill" style="width: 80%"></div></div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" style="width:80%"></div></div>
               <span class="skill-level">Gevorderd</span>
+            </div>
+            <div class="skill-item">
+              <div class="skill-dot"></div>
+              <span class="skill-name">JavaScript</span>
+              <div class="skill-bar-track"><div class="skill-bar-fill" style="width:55%"></div></div>
+              <span class="skill-level">Gemiddeld</span>
             </div>
             <div class="skill-item">
               <div class="skill-dot"></div>
               <span class="skill-name">C#</span>
-              <div class="skill-bar-track"><div class="skill-bar-fill" style="width: 30%"></div></div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" style="width:30%"></div></div>
               <span class="skill-level">Basis</span>
             </div>
           </div>
           <div class="skill-section">
-            <h3>Frameworks & Tools</h3>
+            <h3>Frameworks &amp; Tools</h3>
             <div class="skill-item">
               <div class="skill-dot"></div>
-              <span class="skill-name">Git / GitHub</span>
-              <div class="skill-bar-track"><div class="skill-bar-fill" style="width: 70%"></div></div>
+              <span class="skill-name">Linux</span>
+              <div class="skill-bar-track"><div class="skill-bar-fill" style="width:85%"></div></div>
               <span class="skill-level">Gevorderd</span>
             </div>
             <div class="skill-item">
               <div class="skill-dot"></div>
-              <span class="skill-name">Linux / CLI</span>
-              <div class="skill-bar-track"><div class="skill-bar-fill" style="width: 70%"></div></div>
+              <span class="skill-name">scikit-learn</span>
+              <div class="skill-bar-track"><div class="skill-bar-fill" style="width:75%"></div></div>
               <span class="skill-level">Gevorderd</span>
+            </div>
+            <div class="skill-item">
+              <div class="skill-dot"></div>
+              <span class="skill-name">Git / GitHub</span>
+              <div class="skill-bar-track"><div class="skill-bar-fill" style="width:55%"></div></div>
+              <span class="skill-level">Gemiddeld</span>
             </div>
             <div class="skill-item">
               <div class="skill-dot"></div>
               <span class="skill-name">Docker</span>
-              <div class="skill-bar-track"><div class="skill-bar-fill" style="width: 40%"></div></div>
-              <span class="skill-level">Gemiddeld</span>
+              <div class="skill-bar-track"><div class="skill-bar-fill" style="width:40%"></div></div>
+              <span class="skill-level">Basis</span>
             </div>
           </div>
         </div>
         <div class="interests-block">
-          <h3>Interesses & vakgebieden</h3>
+          <h3>Interesses &amp; vakgebieden</h3>
           <div class="interests-tags">
-            <span class="interest-tag">Algoritmen & datastructuren</span>
+            <span class="interest-tag">Algoritmen &amp; datastructuren</span>
             <span class="interest-tag">Machine learning</span>
             <span class="interest-tag">Webdevelopment</span>
-            <span class="interest-tag">Beveiliging & cryptografie</span>
+            <span class="interest-tag">Beveiliging &amp; cryptografie</span>
             <span class="interest-tag">Software optimalisatie</span>
           </div>
         </div>
       </div>
     </div>
   </div>
+
+  <script>
+    function showPage(id, btn) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-links button').forEach(b => b.classList.remove('active'));
+      document.getElementById('page-' + id).classList.add('active');
+      if (btn) btn.classList.add('active');
+    }
+  </script>
+</body>
 </html>
